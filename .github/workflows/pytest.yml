@@ -27,4 +27,14 @@ jobs:
           pip install -r  requirements.txt
 
       - name: Run Pytest
-        run: python -m pytest -v tests/test_login_pom.py 
+        run: |
+          python -m pytest -v tests/test_login_pom.py \
+            --html=report.html \
+            --self-contained-html
+
+      - name: Upload HTML Report
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pytest-html-report
+          path: report.html
