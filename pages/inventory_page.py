@@ -10,8 +10,11 @@ class InventoryPage:
     def click_add_to_cart(self):
         self.driver.find_element(*self.add_cart_btn).click()
     def add_product_to_cart(self, product_name):
-        products = self.driver.find_elements(
-            By.CLASS_NAME, "inventory_item"
+        wait=WebDriverWait(self.driver,10)
+        products = wait.until(
+            EC.presence_of_all_elements_located(
+                (By.CLASS_NAME,"inventory_item")
+            )
         )
 
         for prod in products:
@@ -80,7 +83,12 @@ class InventoryPage:
               list_of_prices.append(price_value)
          return list_of_prices
     def get_product_cards(self, product_name):
-        prods = self.driver.find_elements(By.CLASS_NAME, "inventory_item")
+        wait=WebDriverWait(self.driver,10)
+        prods = wait.until(
+            EC.presence_of_all_elements_located(
+                (By.CLASS_NAME,"inventory_item")
+            )
+        )
         for prod in prods:
             prod_name = prod.find_element(By.CLASS_NAME, "inventory_item_name")
             if prod_name.text == product_name:

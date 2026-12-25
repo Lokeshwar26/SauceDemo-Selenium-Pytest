@@ -1,5 +1,6 @@
 from selenium.webdriver.common.by import By 
-
+from selenium.webdriver.support.ui import WebDriverWait
+from selenium.webdriver.support import expected_conditions as EC
 class CheckOutPage:
     def __init__(self,driver):
         self.driver=driver
@@ -22,8 +23,17 @@ class CheckOutPage:
         self.driver.find_element(*self.postal_code).send_keys(postal_code)
     def click_continue(self):
         self.driver.find_element(*self.continue_btn).click()
+        wait = WebDriverWait(self.driver, 10)
+        wait.until(
+            EC.url_contains("checkout-step-two.html")
+        )
     def get_item_price(self):
-        price=self.driver.find_element(*self.item_price)
+        wait = WebDriverWait(self.driver, 10)
+
+        price = wait.until(
+            EC.visibility_of_element_located(self.item_price)
+        )
+
         return price.text
     def click_finish(self):
         self.driver.find_element(*self.finish_btn).click()

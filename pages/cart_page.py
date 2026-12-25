@@ -1,5 +1,6 @@
 from selenium.webdriver.common.by import By
-
+from selenium.webdriver.support.ui import WebDriverWait
+from selenium.webdriver.support import expected_conditions as EC
 class CartPage:
     def  __init__(self,driver):
         self.driver=driver
@@ -10,9 +11,15 @@ class CartPage:
     def open_cart(self):
         self.driver.find_element(*self.cart_icon).click()
     def check_product_name(self,product_name):
-        product=self.driver.find_element(*self.product_name)
-        if product.text==product_name:
-            return True
+        wait=WebDriverWait(self.driver,10)
+        products=wait.until(
+            EC.visibility_of_all_elements_located(
+                self.product_name
+            )
+        )
+        for product in products:
+            if product.text==product_name:
+                return True
         return False
     def remove_product(self):
         self.driver.find_element(*self.remove_button).click()

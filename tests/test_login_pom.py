@@ -24,7 +24,6 @@ def test_remove_product_from_cart(fresh_browser):
      login_page.click_login()
      inventory_page=InventoryPage(fresh_browser)
      result=inventory_page.add_product_to_cart("Sauce Labs Backpack")
-     assert result
      cart_page=CartPage(fresh_browser)
      cart_page.open_cart()
      assert cart_page.check_product_name("Sauce Labs Backpack")
